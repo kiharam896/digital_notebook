@@ -1,0 +1,1488 @@
+ Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children:[
+
+           Text('welcome to smokeless college'),
+
+            ElevatedButton.icon(
+            
+            onPressed: () {
+
+            print('Before adding: $classes');
+            setState(() {
+                classes.add('Chemistry');
+            print('after adding: $classes');
+            });
+        
+            
+            },
+            icon: Icon(Icons.add_box),
+          style: ElevatedButton.styleFrom(
+       backgroundColor: Colors.lightGreenAccent, 
+       foregroundColor: Colors.blue,
+       padding: EdgeInsets.all(20),
+   ),
+  label: Text('Press Me')
+          ),
+          Expanded(child: ListView.builder(
+            itemCount: classes.length,
+          itemBuilder: (context, index) {
+String item = classes[index];
+return Text(item);
+          }
+          )
+          )
+          
+          ],
+        ),
+
+
+
+         Stack(
+  children: [
+    Container(color: Colors.grey, width: 600, height: 600),
+
+    Positioned(
+      top: 20,
+      left: 20,
+      child: Icon(Icons.star, size: 50, color: Colors.yellow),
+    ),
+
+    Positioned(
+      bottom: 20,
+      right: 20,
+      child: Text('Bottom Right'),
+    ),
+  ],
+)
+
+
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MainApp());
+}
+
+class MainApp extends StatefulWidget {
+  MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+
+  final List<String> classes = ["Maths", "English", "History"];
+  
+  @override
+  Widget build(BuildContext context) {
+    
+ 
+    
+
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Digital Notebook',style: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+ 
+          ),
+          centerTitle: true,
+          backgroundColor: Colors.blue,
+        ),
+        
+       body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            height: 300,
+            decoration: BoxDecoration(color: Colors.brown),
+            padding: EdgeInsets.all(120),
+          ),
+          Row(
+            children: [
+              Icon(Icons.account_circle_rounded, 
+              
+              color: Colors.lightGreenAccent,)
+            ],
+          ),
+         Stack(
+          children: [
+Positioned(child: ),
+
+          ],
+         )
+          
+        ],
+       )
+      
+
+
+    ),
+    );
+    
+  }
+}
+
+
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MainApp());
+}
+
+class MainApp extends StatefulWidget {
+  MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+
+  final List<String> classes = ["Maths", "English", "History"];
+  
+// Create the text controller. Later use it to retrieve the 
+// current value of the TextField.
+final TextEditingController _controller = TextEditingController();
+
+@override
+void dispose() {
+    // Clean up the controller when the widget is removed from 
+    // the widget tre
+    _controller.dispose();
+    super.dispose();
+}
+
+  @override
+  Widget build(BuildContext context) {
+     return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Digital Notebook',style: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+ 
+          ),
+          centerTitle: true,
+          backgroundColor: Colors.blue,
+        ),
+        
+       body: Column(
+   mainAxisAlignment: MainAxisAlignment.start,
+   children: [
+     Container(
+       height: 150.0,
+       decoration: BoxDecoration(color: Colors.grey.shade200),
+       child: Padding(
+         padding: const EdgeInsets.all(16.0),
+         child: Row(
+           mainAxisAlignment: MainAxisAlignment.center,
+           crossAxisAlignment: CrossAxisAlignment.center,
+           children: [
+              Expanded(
+                child: TextField(
+                     controller: _controller, 
+                    decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12.0),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.blue),
+                        ),
+                        labelText: 'Class Name',
+                        labelStyle: TextStyle(color: Colors.black),
+                        hintText: 'Enter class name',
+                    ),
+                 )
+              ),
+              SizedBox(width: 16.0),
+              ElevatedButton(
+                 onPressed: () {
+                  print('New Class: ${_controller.text}');
+                  //classes.add(_controller.text);
+                  //_controller.clear();
+                  //print(classes);
+                  if (_controller.text != '') {
+                  classes.add(_controller.text);
+                  _controller.clear();
+                  print(classes);
+                  } else {
+                    print('Nothing to add');
+                  }
+                 },
+                 style: ElevatedButton.styleFrom(
+                     backgroundColor: Colors.blue,
+                     padding: const EdgeInsets.symmetric(
+                         horizontal: 20,
+                         vertical: 15,
+                      ),
+                      shape: RoundedRectangleBorder(
+                         borderRadius: BorderRadius.circular(12.0),
+                      ),
+                 ),
+                 child: Text(
+                    'Add Class',
+                    style: TextStyle(fontSize: 16.0, color: Colors.white),
+                  ),
+             ),
+           ]
+         ),
+       ),
+     ),
+     // ListView.builder(), // Comment this line
+   ],
+)
+      
+
+
+    ),
+    );
+    
+  }
+}
+
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MainApp());
+}
+
+class MainApp extends StatefulWidget {
+  MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+
+  final List<String> classes = ["Maths", "English", "History"];
+  
+// Create the text controller. Later use it to retrieve the 
+// current value of the TextField.
+final TextEditingController _controller = TextEditingController();
+
+@override
+void dispose() {
+    // Clean up the controller when the widget is removed from 
+    // the widget tre
+    _controller.dispose();
+    super.dispose();
+}
+
+  @override
+  Widget build(BuildContext context) {
+     return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Digital Notebook',style: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+ 
+          ),
+          centerTitle: true,
+          backgroundColor: Colors.blue,
+        ),
+        
+       body: Column(
+   mainAxisAlignment: MainAxisAlignment.start,
+   children: [
+     Container(
+       height: 150.0,
+       decoration: BoxDecoration(color: Colors.grey.shade200),
+       child: Padding(
+         padding: const EdgeInsets.all(16.0),
+         child: Row(
+           mainAxisAlignment: MainAxisAlignment.center,
+           crossAxisAlignment: CrossAxisAlignment.center,
+           children: [
+              Expanded(
+                child: TextField(
+                     controller: _controller, 
+                    decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12.0),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.blue),
+                        ),
+                        labelText: 'Class Name',
+                        labelStyle: TextStyle(color: Colors.black),
+                        hintText: 'Enter class name',
+                    ),
+                 )
+              ),
+              SizedBox(width: 16.0),
+              ElevatedButton(
+                 onPressed: () {
+ print('New Class: ${_controller.text}');
+                  classes.add(_controller.text);
+                  _controller.clear();
+                  print(classes);
+                  /* if (_controller.text != '') {
+                  classes.add(_controller.text);
+                  _controller.clear();
+                  print(classes);
+                  } else {
+                    print('Nothing to add');
+                  } */
+                 },
+                 style: ElevatedButton.styleFrom(
+                     backgroundColor: Colors.blue,
+                     padding: const EdgeInsets.symmetric(
+                         horizontal: 20,
+                         vertical: 15,
+                      ),
+                      shape: RoundedRectangleBorder(
+                         borderRadius: BorderRadius.circular(12.0),
+                      ),
+                 ),
+                 child: Text(
+                    'Add Class',
+                    style: TextStyle(fontSize: 16.0, color: Colors.white),
+                  ),
+             ),
+           ]
+         ),
+       ),
+     ),
+      Expanded(child:
+      Padding(
+        padding: const EdgeInsets.all(22.0),
+        child: ListView.builder(itemCount: classes.length,
+        itemBuilder:(context, index) {
+                  return Text('${index + 1}. ${classes[index]}');
+
+        },
+        ),
+      ) 
+      
+      )
+   ],
+)
+      
+
+
+    ),
+    );
+    
+  }
+}
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MainApp());
+}
+
+class MainApp extends StatefulWidget {
+  MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+
+  //final List<String> classes = ["Maths", "English", "History"];
+  List<Map<String, dynamic>> classes = [
+   { 'classId': 1, 'className': 'Maths' },
+   { 'classId': 2, 'className': 'Coding' },
+   { 'classId': 3, 'className': 'History' }
+];
+
+  
+// Create the text controller. Later use it to retrieve the 
+// current value of the TextField.
+final TextEditingController _controller = TextEditingController();
+
+@override
+void dispose() {
+    // Clean up the controller when the widget is removed from 
+    // the widget tre
+    _controller.dispose();
+    super.dispose();
+}
+
+  @override
+  Widget build(BuildContext context) {
+     return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Digital Notebook',style: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+ 
+          ),
+          centerTitle: true,
+          backgroundColor: Colors.blue,
+        ),
+        
+       body: Column(
+   mainAxisAlignment: MainAxisAlignment.start,
+   children: [
+     Container(
+       height: 150.0,
+       decoration: BoxDecoration(color: Colors.grey.shade200),
+       child: Padding(
+         padding: const EdgeInsets.all(16.0),
+         child: Row(
+           mainAxisAlignment: MainAxisAlignment.center,
+           crossAxisAlignment: CrossAxisAlignment.center,
+           children: [
+              Expanded(
+                child: TextField(
+                     controller: _controller, 
+                    decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12.0),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.blue),
+                        ),
+                        labelText: 'Class Name',
+                        labelStyle: TextStyle(color: Colors.black),
+                        hintText: 'Enter class name',
+                    ),
+                 )
+              ),
+              SizedBox(width: 16.0),
+              ElevatedButton(
+                 onPressed: () {
+                 
+ print('New Class: ${_controller.text}');
+                 
+ if (_controller.text != '') {
+   setState(() {
+                    classes.insert(0,{'classId': 4, 'className':_controller.text } );
+                  });
+                  
+                  _controller.clear();
+                  print(classes);
+                  } else {
+                    print('Nothing to add');
+                   
+                  } 
+                 },
+                 style: ElevatedButton.styleFrom(
+                     backgroundColor: Colors.blue,
+                     padding: const EdgeInsets.symmetric(
+                         horizontal: 20,
+                         vertical: 15,
+                      ),
+                      shape: RoundedRectangleBorder(
+                         borderRadius: BorderRadius.circular(12.0),
+                      ),
+                 ),
+                 child: Text(
+                    'Add Class',
+                    style: TextStyle(fontSize: 16.0, color: Colors.white),
+                  ),
+             ),
+           ]
+         ),
+       ),
+     ),
+      Expanded(child:
+      Padding(
+        padding: const EdgeInsets.all(22.0),
+        child: ListView.builder(itemCount: classes.length,
+        itemBuilder:(context, index) {
+                  return Text('${index + 1}. ${classes[index]['className']}');
+
+        },
+        ),
+      ) 
+      
+      )
+   ],
+)
+      
+
+
+    ),
+    );
+    
+  }
+}
+
+
+import 'package:flutter/material.dart';
+import 'package:leopard_note/pages/Add%20Notes.dart';
+import 'package:leopard_note/pages/add_class.dart';
+
+void main() {
+  runApp(mainApp());
+}
+
+class mainApp extends StatelessWidget {
+  const mainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: HomeScreen());
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  //final List<String> classes = ["Maths", "English", "History"];
+  List<Map<String, dynamic>> classes = [
+    {'classId': 1, 'className': 'Maths'},
+    {'classId': 2, 'className': 'Coding'},
+    {'classId': 3, 'className': 'History'},
+  ];
+
+  // Create the text controller. Later use it to retrieve the
+  // current value of the TextField.
+  final TextEditingController _controller = TextEditingController();
+
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    // Clean up the controller when the widget is removed from
+    // the widget tre
+    _controller.dispose();
+    super.dispose();
+  }
+
+  addClass(String className) {
+    setState(() {
+      classes.insert(0, {'classId': 4, 'className': _controller.text});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Digital Notebook',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+      ),
+
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (context) => AddClass()));
+            },
+            child: Text('Add Class'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (context) => AddNotes()));
+            },
+            child: Text('Add Notes'),
+          ),
+          Container(
+            height: 150.0,
+            decoration: BoxDecoration(color: Colors.grey.shade200),
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Form(
+                key: _formKey,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "please enter class name";
+                          } else {
+                            return null;
+                          }
+                        },
+                        controller: _controller,
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12.0),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.blue),
+                          ),
+                          labelText: 'Class Name',
+                          labelStyle: TextStyle(color: Colors.black),
+                          hintText: 'Enter class name',
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 16.0),
+                    ElevatedButton(
+                      onPressed: () {
+                        // Validate returns true if the form is valid, or false otherwise.
+                        if (_formKey.currentState!.validate()) {
+                          addClass(_controller.text);
+                          setState(() {
+                            classes.insert(0, {
+                              'classId': 4,
+                              'className': _controller.text,
+                            });
+                          });
+                          _controller.clear();
+                          // If the form is valid, display a snackbar. In the real world, you'd often call a server or save the information in a database.
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('New class added to the list'),
+                            ),
+                          );
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.0),
+                        ),
+                      ),
+                      child: Text(
+                        'Add Class',
+                        style: TextStyle(fontSize: 16.0, color: Colors.white),
+                      ),
+                    ),
+                    /*     ElevatedButton(
+                   onPressed: () {
+            print('New Class: ${_controller.text}');
+            if (_controller.text != '') {
+              setState(() {
+                      classes.insert(0,{'classId': 4, 'className':_controller.text } );
+                    });
+                    _controller.clear();
+                    print(classes);
+                    } else {
+                      print('Nothing to add');
+                    } 
+                   },
+                   style: ElevatedButton.styleFrom(
+                       backgroundColor: Colors.blue,
+                       padding: const EdgeInsets.symmetric(
+                           horizontal: 20,
+                           vertical: 15,
+                        ),
+                        shape: RoundedRectangleBorder(
+                           borderRadius: BorderRadius.circular(12.0),
+                        ),
+                   ),
+                   child: Text(
+                      'Add Class',
+                      style: TextStyle(fontSize: 16.0, color: Colors.white),
+                    ),
+               ), */
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(22.0),
+              child: ListView.builder(
+                itemCount: classes.length,
+                itemBuilder: (context, index) {
+                  //return Text('${index + 1}. ${classes[index]['className']}');
+                  return ListTile(
+                    leading: Text('${index + 1}.'),
+                    title: Text('${classes[index]['className']}'),
+                    trailing: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          classes.removeAt(index);
+                        });
+                      },
+                      icon: Icon(Icons.delete, color: Colors.red),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+import 'package:flutter/material.dart';
+import 'package:leoNotes/pages/Add%20Notes.dart';
+import 'package:leoNotes/pages/add_class.dart';
+
+class HomeScreen extends StatefulWidget {
+  HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  //final List<String> classes = ["Maths", "English", "History"];
+  List<Map<String, dynamic>> classes = [
+    {'classId': 1, 'className': 'Maths'},
+    {'classId': 2, 'className': 'Coding'},
+    {'classId': 3, 'className': 'History'},
+  ];
+
+  // Create the text controller. Later use it to retrieve the
+  // current value of the TextField.
+  final TextEditingController _controller = TextEditingController();
+
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    // Clean up the controller when the widget is removed from
+    // the widget tre
+    _controller.dispose();
+    super.dispose();
+  }
+
+  addClass(String className) {
+    setState(() {
+      classes.insert(0, {'classId': 4, 'className': _controller.text});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Digital Notebook',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+      ),
+
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (context) => AddClass()));
+            },
+            child: Text('Add Class'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (context) => AddNotes()));
+            },
+            child: Text('Add Notes'),
+          ),
+          Container(
+            height: 150.0,
+            decoration: BoxDecoration(color: Colors.grey.shade200),
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Form(
+                key: _formKey,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "please enter class name";
+                          } else {
+                            return null;
+                          }
+                        },
+                        controller: _controller,
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12.0),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.blue),
+                          ),
+                          labelText: 'Class Name',
+                          labelStyle: TextStyle(color: Colors.black),
+                          hintText: 'Enter class name',
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 16.0),
+                    ElevatedButton(
+                      onPressed: () {
+                        // Validate returns true if the form is valid, or false otherwise.
+                        if (_formKey.currentState!.validate()) {
+                          addClass(_controller.text);
+                          setState(() {
+                            classes.insert(0, {
+                              'classId': 4,
+                              'className': _controller.text,
+                            });
+                          });
+                          _controller.clear();
+                          // If the form is valid, display a snackbar. In the real world, you'd often call a server or save the information in a database.
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('New class added to the list'),
+                            ),
+                          );
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.0),
+                        ),
+                      ),
+                      child: Text(
+                        'Add Class',
+                        style: TextStyle(fontSize: 16.0, color: Colors.white),
+                      ),
+                    ),
+                    /*     ElevatedButton(
+                   onPressed: () {
+            print('New Class: ${_controller.text}');
+            if (_controller.text != '') {
+              setState(() {
+                      classes.insert(0,{'classId': 4, 'className':_controller.text } );
+                    });
+                    _controller.clear();
+                    print(classes);
+                    } else {
+                      print('Nothing to add');
+                    } 
+                   },
+                   style: ElevatedButton.styleFrom(
+                       backgroundColor: Colors.blue,
+                       padding: const EdgeInsets.symmetric(
+                           horizontal: 20,
+                           vertical: 15,
+                        ),
+                        shape: RoundedRectangleBorder(
+                           borderRadius: BorderRadius.circular(12.0),
+                        ),
+                   ),
+                   child: Text(
+                      'Add Class',
+                      style: TextStyle(fontSize: 16.0, color: Colors.white),
+                    ),
+               ), */
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(22.0),
+              child: ListView.builder(
+                itemCount: classes.length,
+                itemBuilder: (context, index) {
+                  //return Text('${index + 1}. ${classes[index]['className']}');
+                  return ListTile(
+                    leading: Text('${index + 1}.'),
+                    title: Text('${classes[index]['className']}'),
+                    trailing: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          classes.removeAt(index);
+                        });
+                      },
+                      icon: Icon(Icons.delete, color: Colors.red),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+              ),
+ ElevatedButton(
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    // Handle save logic here
+                    print("Topic: ${_topicController.text}");
+                    print("Description: ${_descriptionController.text}");
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                ),
+                child: Text(
+                  "Save Note",
+                  style: TextStyle(fontSize: 16, color: Colors.white),
+                ),
+              ),
+eywreuituerotiruejfckdnceuiowyrwoueiowfcjadkncuiweyfuweryioroerfkenf
+              Expanded(
+                child: TextFormField(
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "please enter Description";
+                    } else {
+                      return null;
+                    }
+                  },
+                  controller: _controller,
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12.0),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(color: Colors.green),
+                    ),
+                    labelText: 'Description',
+                    labelStyle: TextStyle(color: Colors.black),
+                    hintText: 'Enter Description',
+                  ),
+                ),
+              ),
+
+
+              List<Map<String, String>> notes = [{'notesid': 1, 'notestitle': 'history', 'notesdescription': 'this is description'}];
+
+              ElevatedButton.icon(
+                              icon: Icon(Icons.delete, color: Colors.blue),
+                              onPressed: () {
+                                if (_formKey.currentState!.validate()) {
+                                  print("Topic: ${_controller.text}");
+                                  print(
+                                    "Description: ${_descriptionController.text}",
+                                  );
+                                }
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.green,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 24.0,
+                                  vertical: 12.0,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8.0),
+                                ),
+                              ),
+                              label: Text(
+                                'Delete',
+                                style: TextStyle(
+                                  fontSize: 16.0,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+
+                            import 'dart:developer';
+import 'package:path/path.dart';
+import 'package:flutter/material.dart';
+import 'package:leoNotes/pages/add_class.dart';
+import 'package:leoNotes/pages/notes_Screen.dart';
+import 'package:sqflite/sqflite.dart';
+
+class HomeScreen extends StatefulWidget {
+  HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+final TextEditingController _controller = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  int? selectedIndex;
+  List<Map<String, dynamic>> classes = [];
+
+  late Database _database;
+  
+  @override
+  void initState() {
+    super.initState();
+    // database initialization goes here
+    _loadClassCategories();
+  }
+  _loadClassCategories() {
+    
+  }
+
+  Future<void> _initializeDatabaseAndLoadClasses() async {
+    String dbPath = await getDatabasesPath(); // Get correct location.
+    String path = join(dbPath, 'notes_database.db'); // Create full path
+
+    // Open the database and store the reference.
+    _database = await openDatabase(
+      path,
+      version: 1, // 👈 Add this
+      onCreate: (Database db, int version) async {
+        // 👈 Add this
+        await db.execute(
+          'CREATE TABLE class_categories (class_id INTEGER PRIMARY KEY, class_name TEXT)',
+        );
+      },
+    );
+
+    log('database initialized at $path');
+
+    // load all classes from the notes_database.db database
+    _loadClasses();
+  }
+
+  Future<void> _loadClasses() async {
+    // Load classes from the database using a raw query
+    List<Map<String, dynamic>> results = await _database.rawQuery(
+      'SELECT * FROM class_categories',
+    );
+    log('Loaded classes: $results');
+    setState(() {
+      classes = results.toList();
+    });
+  }
+
+  void updateClass() async {
+    if (_formKey.currentState?.validate() ?? false) {
+      int id = await _database.update(
+        'classes',
+        {'className': _controller.text.trim()},
+        where: 'id = ?',
+        whereArgs: [classes[selectedIndex!]['id']],
+      );
+
+      setState(() {
+        classes[selectedIndex!] = {'className': _controller.text.trim()};
+        selectedIndex = null;
+        _controller.clear();
+      });
+    }
+  }
+
+  void deleteClass(int classId) {
+    _database
+        .delete('class_categories', where: 'class_id = ?', whereArgs: [classId])
+        .then((_) {
+          log('Class deleted with ID: $classId');
+        });
+
+    int index = classes.indexWhere((element) => element['class_id'] == classId);
+
+    setState(() {
+      classes.removeAt(index);
+    });
+  }
+
+  void addClass(String className) async {
+    int id = await _database.insert('class_categories', {
+      'class_name': className,
+    });
+    log('Class added with class_id: $id');
+
+    setState(() {
+      classes.add({'class_id': id, 'class_name': className});
+    });
+  }
+
+  void showDeleteAlertDialog(BuildContext context, index) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Delete class'),
+          content: Text(
+            'This is an alert dialog. Are you sure you want to proceed?',
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text('yes'),
+              onPressed: () {
+                // Handle the action and close the dialog
+                setState(() {
+                  classes.removeAt(index);
+                  Navigator.of(context).pop();
+
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text('class deleted')));
+                });
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  //add show alert dialog here
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/bg/bg1.png"),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text(
+            'LeoNotes',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          centerTitle: true,
+          backgroundColor: Colors.green,
+        ),
+
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(25.0),
+              child: ElevatedButton(
+                onPressed: () async {
+                  final result = await Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (context) => AddClass()));
+                  if (result != null) {
+                    addClass(result);
+                  }
+                },
+                child: Text(
+                  'Add Class or categories',
+                  style: TextStyle(color: Colors.black),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 120,
+                    vertical: 20,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                  ),
+                ),
+              ),
+            ),
+
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(22.0),
+                child: ListView.builder(
+                  itemCount: classes.length,
+                  itemBuilder: (context, index) {
+                    return Card(
+                      color: Colors.green,
+                      child: ListTile(
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) => NotesScreen(
+                                myClass: {
+                                  'classId': classes[index]['class_id'],
+                                  'className': classes[index]['class_name'],
+                                },
+                              ),
+                            ),
+                          );
+                        },
+                        leading: Text('${index + 1}.'),
+                        title: Text('${classes[index]['class_name']}'),
+                        trailing: IconButton(
+                          onPressed: () =>
+                              deleteClass(classes[index]['class_id']),
+                          //showDeleteAlertDialog(context, index);
+                          icon: Icon(Icons.delete, color: Colors.black),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+import 'dart:developer';
+import 'package:leoNotes/database/classes_database_helper.dart';
+import 'package:leoNotes/models/class_category_model.dart';
+import 'package:path/path.dart';
+import 'package:flutter/material.dart';
+import 'package:leoNotes/pages/add_class.dart';
+import 'package:leoNotes/pages/notes_Screen.dart';
+import 'package:sqflite/sqflite.dart';
+
+class HomeScreen extends StatefulWidget {
+  HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+
+  List<ClassCategoryModel> classes = [];
+
+  late Database _database;
+  final ClassesDatabaseHelper classDbHelper = ClassesDatabaseHelper();
+
+  @override
+  void initState() {
+    super.initState();
+    // database initialization goes here
+    _loadClassCategories();
+  }
+
+  _loadClassCategories() async {
+    final classCategories = await classDbHelper.getAllClassCategories();
+    setState(() {
+      classes = classCategories;
+      log('classes:$classes');
+    });
+  }
+
+  void updateClass(int index, updatedName) async {
+    //if (_formKey.currentState?.validate() ?? false) {
+    //  int id = classes[index]['class_id'];
+      await _database.update(
+        'class_categories',
+        {'class_name': updatedName},
+        where: 'class_id = ?',
+      //  whereArgs: [classes[selectedIndex!]['id']],
+      );
+
+      setState(() {
+       // classes[selectedIndex!] = {'className': _controller.text.trim()};
+       // selectedIndex = null;
+       // _controller.clear();
+      });
+    }
+  }
+
+  void deleteClass(int classId) {
+    //_database
+       // .delete('class_categories', where: 'class_id = ?', whereArgs: [classId])
+        .then((_) {
+          log('Class deleted with ID: $classId');
+        });
+
+    int index = classes.indexWhere((element) => element['class_id'] == classId);
+
+    setState(() {
+      classes.removeAt(index);
+    });
+  }
+
+  void addClass(String className) async {
+    int id = await _database.insert('class_categories', {
+      'class_name': className,
+    });
+    log('Class added with class_id: $id');
+
+    setState(() {
+      classes.add({'class_id': id, 'class_name': className});
+    });
+  }
+
+  void showDeleteAlertDialog(BuildContext context, index) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Delete class'),
+          content: Text(
+            'This is an alert dialog. Are you sure you want to proceed?',
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text('yes'),
+              onPressed: () {
+                // Handle the action and close the dialog
+                setState(() {
+                  classes.removeAt(index);
+                  Navigator.of(context).pop();
+
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text('class deleted')));
+                });
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  //add show alert dialog here
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/bg/bg1.png"),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text(
+            'LeoNotes',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          centerTitle: true,
+          backgroundColor: Colors.green,
+        ),
+
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(25.0),
+              child: ElevatedButton(
+                onPressed: () async {
+                  final result = await Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (context) => AddClass()));
+                  if (result != null) {
+                    addClass(result);
+                  }
+                },
+                child: Text(
+                  'Add Class or categories',
+                  style: TextStyle(color: Colors.black),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 120,
+                    vertical: 20,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                  ),
+                ),
+              ),
+            ),
+
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(22.0),
+                child: ListView.builder(
+                  itemCount: classes.length,
+                  itemBuilder: (context, index) {
+                    return Card(
+                      color: Colors.green,
+                      child: ListTile(
+                        onTap: () async {
+                          final result = await Navigator.of(context)
+                              .push(
+                                MaterialPageRoute(
+                                  builder: (context) => NotesScreen(
+                                    myClass: {
+                                      'classId': classes[index]['class_id'],
+                                      'className': classes[index]['class_name'],
+                                    },
+                                  ),
+                                ),
+                              );
+                          if (result != null &&
+                              result.containsKey('class_name')) {
+                            updateClass(index, result['class_name']);
+                          }
+                        },
+                        leading: Text('${index + 1}.'),
+                        title: Text('${classes[index]['class_name']}'),
+                        trailing: IconButton(
+                          onPressed: () =>
+                              deleteClass(classes[index]['class_id']),
+                          //showDeleteAlertDialog(context, index);
+                          icon: Icon(Icons.delete, color: Colors.black),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
